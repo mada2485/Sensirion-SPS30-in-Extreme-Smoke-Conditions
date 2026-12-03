@@ -10,17 +10,8 @@
 ##   m.c = F_us : uncalibrated shed PAM data
 ##   m.p = x_uf : uncalibrated field PAM data
 ##   ratio = TRUE : multiplicative form (Delta is a ratio)
-##
-## Changes from the original script:
-##   1. o.c and m.c were swapped (o.c was the raw shed PAM, m.c the MLR fit).
-##   2. ratio = TRUE added (QDM's default, ratio = FALSE, is the additive form).
-##   3. Regimes now match Equation 2 (<=100, 100-1000, >1000; was <100, <1000, >=1000).
-##   4. The field PM2.5 column is selected by name, not position (was column 7).
-##   5. Repeated code moved into functions; fits, coefficient tables and plots unchanged.
-##   6. The direct piecewise-MLR field prediction (PM_MLR_calibrated) is written to the
-##      same output, so raw, MLR and QDM-MLR field values come from one run.
 
-## install any missing packages into the user library (first run only)
+## install any missing packages into the user library
 pkgs <- c("dplyr", "MBC", "gridExtra", "readxl")
 lib  <- Sys.getenv("R_LIBS_USER")
 if (!dir.exists(lib)) dir.create(lib, recursive = TRUE)
